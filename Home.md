@@ -72,8 +72,6 @@ Returns the information about the current user that is logged in.
         "id": 1,
         "email": "john.smith@gmail.com",
         "username": "johnsmith",
-        "createdAt": "2021-11-19 20:39:36", _may not need timestamps_
-        "updatedAt": "2021-11-19 20:39:36"
       }
     }
     ```
@@ -151,7 +149,7 @@ information.
 
     ```json
     {
-      "message": "Bad Request", // (or "Validation error")
+      "message": "Bad Request", 
       "errors": {
         "credential": "Email or username is required",
         "password": "Password is required"
@@ -239,7 +237,7 @@ user's information.
 
     ```json
     {
-      "message": "Bad Request", // (or "Validation error")
+      "message": "Bad Request", 
       "errors": {
         "email": "Invalid email",
         "username": "Username is required",
@@ -281,9 +279,9 @@ Returns all the accounts.
           "phone": "555-555-5555",
           "address": "123 Some St",
           "city": "Big City",
-          "state": CA,
+          "state": "CA",
           "zipcode": 94555,
-          "notes": Owner loves to go fishing.   
+          "notes": "Owner loves to go fishing.", 
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36"
         }
@@ -323,9 +321,9 @@ Returns all the accounts owned (created) by the current user.
           "phone": "555-555-5555",
           "address": "123 Some St",
           "city": "Big City",
-          "state": CA,
+          "state": "CA",
           "zipcode": 94555,
-          "notes": Owner loves to go fishing.   
+          "notes": "Owner loves to go fishing.",   
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36"
         }
@@ -363,9 +361,9 @@ Returns the details of an album specified by its id.
           "phone": "555-555-5555",
           "address": "123 Some St",
           "city": "Big City",
-          "state": CA,
+          "state": "CA",
           "zipcode": 94555,
-          "notes": Owner loves to go fishing.   
+          "notes": "Owner loves to go fishing.",   
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36",
           "Contacts": [
@@ -394,11 +392,11 @@ Returns the details of an album specified by its id.
              "model": "International MV",
              "year": 2020,
              "condition": Used,
-             "price": 66,700.00,
+             "price": 66700.00,
              "tax": 9.75,
              "license": 1600.00,
-             "bodies": 22,000.50,
-             "extras": 3,500.00,
+             "bodies": 22000.50,
+             "extras": 3500.00,
              "notes": "1 used International.  Added dump body.  Installed visor and cb radio."
               }
            ],
@@ -448,9 +446,9 @@ Creates and returns a new account.
           "phone": "555-555-5555",
           "address": "123 Some St",
           "city": "Big City",
-          "state": CA,
+          "state": "CA",
           "zipcode": 94555,
-          "notes": Owner loves to go fishing.  
+          "notes": "Owner loves to go fishing.",  
     }
     ```
 
@@ -473,9 +471,9 @@ Creates and returns a new account.
           "phone": "555-555-5555",
           "address": "123 Some St",
           "city": "Big City",
-          "state": CA,
+          "state": "CA",
           "zipcode": 94555,
-          "notes": Owner loves to go fishing.  
+          "notes": "Owner loves to go fishing.",  
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36"
     }
@@ -529,9 +527,9 @@ Updates and returns an existing account.
           "phone": "555-555-5555",
           "address": "123 Some St",
           "city": "Big City",
-          "state": CA,
+          "state": "CA",
           "zipcode": 94555,
-          "notes": "Owner loves to go fishing".
+          "notes": "Owner loves to go fishing"
     }
     ```
 
@@ -552,9 +550,9 @@ Updates and returns an existing account.
           "phone": "555-555-5555",
           "address": "123 Some St",
           "city": "Big City",
-          "state": CA,
+          "state": "CA",
           "zipcode": 94555,
-          "notes": "Owner loves to go fishing".
+          "notes": "Owner loves to go fishing."
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36"
     }
@@ -666,11 +664,11 @@ Returns all the orders.
              "model": "International MV",
              "year": 2020,
              "condition": Used,
-             "price": 66,700.00,
+             "price": 66700.00,
              "tax": 9.75,
              "license": 1600.00,
-             "bodies": 22,000.50,
-             "extras": 3,500.00,
+             "bodies": 22000.50,
+             "extras": 3500.00,
              "notes": "1 used International.  Added dump body.  Installed visor and cb radio."
         }
       ]
@@ -698,11 +696,11 @@ Creates and returns a new order for an account.
              "model": "International MV",
              "year": 2020,
              "condition": Used,
-             "price": 66,700.00,
+             "price": 66700.00,
              "tax": 9.75,
              "license": 1600.00,
-             "bodies": 22,000.50,
-             "extras": 3,500.00,
+             "bodies": 22000.50,
+             "extras": 3500.00,
              "notes": "1 used International.  Added dump body.  Installed visor and cb radio."     
     }
     ```
@@ -722,11 +720,11 @@ Creates and returns a new order for an account.
              "model": "International MV",
              "year": 2020,
              "condition": Used,
-             "price": 66,700.00,
+             "price": 66700.00,
              "tax": 9.75,
              "license": 1600.00,
-             "bodies": 22,000.50,
-             "extras": 3,500.00,
+             "bodies": 22000.50,
+             "extras": 3500.00,
              "notes": "1 used International.  Added dump body.  Installed visor and cb radio."
              "createdAt": "2021-11-19 20:39:36",
              "updatedAt": "2021-11-19 20:39:36"
@@ -838,9 +836,9 @@ Returns all the actions written for the selected Account.
           "phone": "555-555-5555",
           "address": "123 Some St",
           "city": "Big City",
-          "state": CA,
+          "state": "CA",
           "zipcode": 94555,
-          "notes": "Owner loves to go fishing".
+          "notes": "Owner loves to go fishing"
           }
         }
       ]
@@ -861,7 +859,7 @@ Returns all the actions written for the selected Account.
     }
     ```
 
-### Create a Action for a account based on the account's id
+### Create an Action for a account based on the account's id
 
 Create and return a new action for a account specified by id.
 
