@@ -1,8 +1,9 @@
 # Dealer CRM Application
 ## Database Schema Design
 
-![Screenshot 2024-08-21 at 5 57 33 PM](https://github.com/user-attachments/assets/aeecca3c-9ff0-47e2-8ccf-7081ee70a371)
-!(https://dbdiagram.io/d/crm-app-65dbf4105cd0412774c7b0a5)
+
+![Screenshot 2024-08-21 at 6 10 31 PM](https://github.com/user-attachments/assets/575fce59-1bbc-4dc0-bedc-b8ac5b5daaea)
+
 
 ## API Documentation
 
@@ -69,18 +70,8 @@ Returns the information about the current user that is logged in.
     {
       "user": {
         "id": 1,
-        "firstName": "John",
-        "lastName": "Smith",
         "email": "john.smith@gmail.com",
         "username": "johnsmith",
-        "bio": "",
-        "website": "",
-        "spotify": "",
-        "instagram": "",
-        "facebook": "",
-        "profileImageUrl": "",
-        "bannerImageUrl": "",
-        "backgroundImageUrl": "",
         "createdAt": "2021-11-19 20:39:36", _may not need timestamps_
         "updatedAt": "2021-11-19 20:39:36"
       }
@@ -132,8 +123,6 @@ information.
     {
       "user": {
         "id": 1,
-        "firstName": "John",
-        "lastName": "Smith",
         "email": "john.smith@gmail.com",
         "username": "JohnSmith"
       }
@@ -186,19 +175,9 @@ user's information.
 
     ```json
     {
-      "firstName": "John",
-      "lastName": "Smith",
       "email": "john.smith@gmail.com",
       "username": "JohnSmith",
       "password": "password",
-      "bio": "",
-      "website": "",
-      "spotify": "",
-      "instagram": "",
-      "facebook": "",
-      "profileImageUrl": "",
-      "bannerImageUrl": "",
-      "backgroundImageUrl": ""
     }
     ```
 
@@ -213,8 +192,6 @@ user's information.
     {
       "user": {
         "id": 1,
-        "firstName": "John",
-        "lastName": "Smith",
         "email": "john.smith@gmail.com",
         "username": "JohnSmith"
       }
@@ -266,23 +243,21 @@ user's information.
       "errors": {
         "email": "Invalid email",
         "username": "Username is required",
-        "firstName": "First Name is required",
-        "lastName": "Last Name is required"
       }
     }
     ```
 
-## ALBUMS
+## ACCOUNTS
 
-### Get all Albums
+### Get all Accounts
 
-Returns all the albums.
+Returns all the accounts.
 
 - Require Authentication: false
 - Request
 
   - Method: GET
-  - URL: /api/albums
+  - URL: /api/accounts
   - Body: none
 
 - Successful Response
@@ -294,18 +269,21 @@ Returns all the albums.
 
     ```json
     {
-      "Albums": [
+      "Accounts": [
         {
           "id": 1,
-          "userId": 1,
-          "title": "The Dark Side of the Moon",
-          "type": "Digital",
-          "coverImageUrl": "www.image.com",
-          "description": "The Dark Side of the Moon is the eighth studio album by the English rock band Pink Floyd",
-          "producer": "Capitol Records",
-          "tags": ["Stoner Rock", "Classic Rock"],
-          "price": 9.99,
-          "stock": 123,
+          "ownerId": 1,
+          "companyName": "ABC Construction",
+          "equipmentType": ["Dumps", "Flatbeds"],
+          "businessType": "Construction",
+          "fleetSize": 3,
+          "LookingFor": "Dumps",
+          "phone": "555-555-5555",
+          "address": "123 Some St",
+          "city": "Big City",
+          "state": CA,
+          "zipcode": 94555,
+          "notes": Owner loves to go fishing.   
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36"
         }
@@ -313,15 +291,15 @@ Returns all the albums.
     }
     ```
 
-### Get all Albums owned by the Current User
+### Get all Accounts owned by the Current User
 
-Returns all the albums owned (created) by the current user.
+Returns all the accounts owned (created) by the current user.
 
 - Require Authentication: true
 - Request
 
   - Method: GET
-  - URL: /api/albums/current
+  - URL: /api/account/current
   - Body: none
 
 - Successful Response
@@ -333,26 +311,29 @@ Returns all the albums owned (created) by the current user.
 
     ```json
     {
-      "Albums": [
+      "Accounts": [
         {
           "id": 1,
-          "userId": 1,
-          "title": "The Dark Side of the Moon",
-          "type": "Digital",
-          "coverImageUrl": "www.image.com",
-          "description": "The Dark Side of the Moon is the eighth studio album by the English rock band Pink Floyd",
-          "producer": "Capitol Records",
-          "tags": ["Stoner Rock", "Classic Rock"],
-          "price": 9.99,
-          "stock": 123,
+          "ownerId": 1,
+          "companyName": "ABC Construction",
+          "equipmentType": ["Dumps", "Flatbeds"],
+          "businessType": "Construction",
+          "fleetSize": 3,
+          "LookingFor": "Dumps",
+          "phone": "555-555-5555",
+          "address": "123 Some St",
+          "city": "Big City",
+          "state": CA,
+          "zipcode": 94555,
+          "notes": Owner loves to go fishing.   
           "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36"
         }
       ]
     }
     ```
 
-### Get details of an Album from an id
+### Get details of an Account from an id
 
 Returns the details of an album specified by its id.
 
@@ -360,7 +341,7 @@ Returns the details of an album specified by its id.
 - Request
 
   - Method: GET
-  - URL: /api/albums/:albumId
+  - URL: /api/accounts/:accountId
   - Body: none
 
 - Successful Response
@@ -372,55 +353,61 @@ Returns the details of an album specified by its id.
 
     ```json
     {
-      "id": 1,
-      "userId": 1,
-      "title": "The Dark Side of the Moon",
-      "type": "Digital",
-      "coverImageUrl": "www.image.com",
-      "description": "The Dark Side of the Moon is the eighth studio album by the English rock band Pink Floyd",
-      "producer": "Capitol Records",
-      "tags": ["Stoner Rock", "Classic Rock"],
-      "price": 9.99,
-      "stock": 123,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36",
-      "numReviews": 5,
-      "avgRating": 4.5,
-      "Tracks": [
-        {
           "id": 1,
-          "name": "Fragments of time",
-          "duration": 239
-        },
-        {
-          "id": 2,
-          "name": "Again",
-          "duration": 252
-        },
-        {
-          "id": 3,
-          "name": "Out of context",
-          "duration": 109
-        },
-      ],
-      "Purchases": [
-        {
-          "id": 1,
-          "userId": 2,
-          "quantity": 1
-        },
-        {
-          "id": 2,
-          "userId": 3,
-          "quantity": 1
+          "ownerId": 1,
+          "companyName": "ABC Construction",
+          "equipmentType": ["Dumps", "Flatbeds"],
+          "businessType": "Construction",
+          "fleetSize": 3,
+          "LookingFor": "Dumps",
+          "phone": "555-555-5555",
+          "address": "123 Some St",
+          "city": "Big City",
+          "state": CA,
+          "zipcode": 94555,
+          "notes": Owner loves to go fishing.   
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+          "Contacts": [
+           {
+            "id": 1,
+            "accountId": 1,
+            "name": "Bob Guy",
+            "positon": "Operations Manager",
+            "phone": "555-555-5555",
+            "email": "bguy@io.com"
+            }
+           ],
+           "Actions": [
+            {
+             "id": 1,
+             "accountId": 1,
+             "report": "Spoke with Guy about his truck needs. Looking for a used dump truck under $60k",
+             "reportDay": 8/20/2024
+             }
+           ],
+           "Orders": [
+              {
+             "id": 1,
+             "accountId": 1,
+             "vin": "1XTV333LL607678",
+             "model": "International MV",
+             "year": 2020,
+             "condition": Used,
+             "price": 66,700.00,
+             "tax": 9.75,
+             "license": 1600.00,
+             "bodies": 22,000.50,
+             "extras": 3,500.00,
+             "notes": "1 used International.  Added dump body.  Installed visor and cb radio."
+              }
+           ],
+             "Manager": {
+             "id": 1,
+             "email": "johnny@sales.com",
+             "username": "Johnny",
+            }
         }
-      ],
-      "Artist": {
-        "id": 1,
-        "userName": "Failsafe",
-        "profileImageUrl": "images/profiles/profile.png"
-      }
-    }
     ```
 
 - Error response: Couldn't find an album with the specified id
@@ -436,30 +423,34 @@ Returns the details of an album specified by its id.
     }
     ```
 
-### Create an Album
+### Create an Account
 
-Creates and returns a new album.
+Creates and returns a new account.
 
 - Require Authentication: true
 - Request
 
   - Method: POST
-  - URL: /api/albums
+  - URL: /api/accounts
   - Headers:
     - Content-Type: application/json
   - Body:
 
     ```json
     {
-      "title": "The Dark Side of the Moon",
-      "type": "Digital",
-      "coverImageUrl": "www.image.com",
-      "description": "The Dark Side of the Moon is the eighth studio album by the English rock band Pink Floyd",
-      "producer": "Capitol Records",
-      "tags": ["Stoner Rock", "Classic Rock"],
-      "price": 9.99,
-      "stock": 123,
-      "type": "CD"
+       "id": 1,
+          "ownerId": 1,
+          "companyName": "ABC Construction",
+          "equipmentType": ["Dumps", "Flatbeds"],
+          "businessType": "Construction",
+          "fleetSize": 3,
+          "LookingFor": "Dumps",
+          "phone": "555-555-5555",
+          "address": "123 Some St",
+          "city": "Big City",
+          "state": CA,
+          "zipcode": 94555,
+          "notes": Owner loves to go fishing.  
     }
     ```
 
@@ -472,17 +463,19 @@ Creates and returns a new album.
 
     ```json
     {
-      "id": 1,
-      "userId": 1,
-      "title": "The Dark Side of the Moon",
-      "type": "Digital",
-      "coverImageUrl": "www.image.com",
-      "description": "The Dark Side of the Moon is the eighth studio album by the English rock band Pink Floyd",
-      "producer": "Capitol Records",
-      "tags": ["Stoner Rock", "Classic Rock"],
-      "price": 9.99,
-      "stock": 123,
-      "type": "CD",
+       "id": 1,
+          "ownerId": 1,
+          "companyName": "ABC Construction",
+          "equipmentType": ["Dumps", "Flatbeds"],
+          "businessType": "Construction",
+          "fleetSize": 3,
+          "LookingFor": "Dumps",
+          "phone": "555-555-5555",
+          "address": "123 Some St",
+          "city": "Big City",
+          "state": CA,
+          "zipcode": 94555,
+          "notes": Owner loves to go fishing.  
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36"
     }
@@ -499,43 +492,46 @@ Creates and returns a new album.
     {
       "message": "Bad Request", // (or "Validation error")
       "errors": {
-        "title": "Title Required",
-        "coverImageUrl": "Cover Image Required",
-        "description": "Description Required",
-        "producer": "Producer Required",
-        "tags": "Genre Required",
-        "price": "Price Required",
-        "stock": "Stock Required",
-        "type": "Type Required"
+          "companyName": "Company Name Required",
+          "equipmentType": "EquipmentType Required",
+          "businessType": "BusinessType Required",
+          "fleetSize": "FleetSize Required",
+          "phone": "Phone Number Required",
+          "address": "Address Required",
+          "city": "City Required",
+          "state": "State Required",
+          "zipcode": "Zipcode Required",
       }
     }
     ```
 
-### Edit an Album
+### Edit an Account
 
-Updates and returns an existing album.
+Updates and returns an existing account.
 
 - Require Authentication: true
 - Require proper authorization: album must belong to the current user
 - Request
 
   - Method: PUT
-  - URL: /api/albums/:albumId
+  - URL: /api/accounts/:accountId
   - Headers:
     - Content-Type: application/json
   - Body:
 
     ```json
     {
-      "title": "The Dark Side of the Moon",
-      "type": "Digital",
-      "coverImageUrl": "www.image.com",
-      "description": "The Dark Side of the Moon is the eighth studio album by the English rock band Pink Floyd",
-      "producer": "Capitol Records",
-      "tags": ["Stoner Rock", "Classic Rock"],
-      "price": 9.99,
-      "stock": 123,
-      "type": "CD"
+          "companyName": "ABC Construction",
+          "equipmentType": ["Dumps", "Flatbeds"],
+          "businessType": "Construction",
+          "fleetSize": 3,
+          "LookingFor": "Dumps",
+          "phone": "555-555-5555",
+          "address": "123 Some St",
+          "city": "Big City",
+          "state": CA,
+          "zipcode": 94555,
+          "notes": "Owner loves to go fishing".
     }
     ```
 
@@ -548,15 +544,17 @@ Updates and returns an existing album.
 
     ```json
     {
-      "title": "The Dark Side of the Moon",         
-      "type": "Digital",
-      "coverImageUrl": "www.image.com",
-      "description": "The Dark Side of the Moon is the eighth studio album by the English rock band Pink Floyd",
-      "producer": "Capitol Records",
-      "tags": ["Stoner Rock", "Classic Rock"],
-      "price": 9.99,
-      "stock": 123,
-      "type": "CD",
+       "companyName": "ABC Construction",
+          "equipmentType": ["Dumps", "Flatbeds"],
+          "businessType": "Construction",
+          "fleetSize": 3,
+          "LookingFor": "Dumps",
+          "phone": "555-555-5555",
+          "address": "123 Some St",
+          "city": "Big City",
+          "state": CA,
+          "zipcode": 94555,
+          "notes": "Owner loves to go fishing".
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36"
     }
@@ -573,20 +571,20 @@ Updates and returns an existing album.
     {
       "message": "Bad Request", //(or "Validation error")
       "errors": {
-        "title": "Title Required",
-        "type": "Digital",
-        "coverImageUrl": "Cover image Required",
-        "description": "Description Required",
-        "producer": "Producer Required",
-        "tags": "Genre Required",
-        "price": "Price Required",
-        "stock": "Stock Required",
-        "type": "Type Required"
+       "companyName": "Company Name Required",
+          "equipmentType": "EquipmentType Required",
+          "businessType": "BusinessType Required",
+          "fleetSize": "FleetSize Required",
+          "phone": "Phone Number Required",
+          "address": "Address Required",
+          "city": "City Required",
+          "state": "State Required",
+          "zipcode": "Zipcode Required",
       }
     }
     ```
 
-- Error response: Couldn't find a album with the specified id
+- Error response: Couldn't find a accoount with the specified id
 
   - Status Code: 404
   - Headers:
@@ -595,11 +593,11 @@ Updates and returns an existing album.
 
     ```json
     {
-      "message": "album couldn't be found"
+      "message": "account couldn't be found"
     }
     ```
 
-### Delete an Album
+### Delete an Account
 
 Deletes an existing album.
 
@@ -608,7 +606,7 @@ Deletes an existing album.
 - Request
 
   - Method: DELETE
-  - URL: /api/albums/:albumId
+  - URL: /api/accounts/:accountId
   - Body: none
 
 - Successful Response
@@ -624,7 +622,7 @@ Deletes an existing album.
     }
     ```
 
-- Error response: Couldn't find a album with the specified id
+- Error response: Couldn't find a account with the specified id
 
   - Status Code: 404
   - Headers:
@@ -633,22 +631,22 @@ Deletes an existing album.
 
     ```json
     {
-      "message": "album couldn't be found"
+      "message": "account couldn't be found"
     }
     ```
 
 
-## TRACKS
+## ORDERS
 
-### Get all Tracks
+### Get all Orders
 
-Returns all the tracks.
+Returns all the orders.
 
-- Require Authentication: false
+- Require Authentication: True
 - Request
 
   - Method: GET
-  - URL: /api/tracks
+  - URL: /api/orders
   - Body: none
 
 - Successful Response
@@ -660,24 +658,28 @@ Returns all the tracks.
 
     ```json
     {
-      "Tracks": [
-        {
-          "id": 1,
-          "name": "House of Self Undoing",
-          "albumId": 14,
-          "name": "House of Self Undoing",
-          "file": ""musicfiles/tracks/track1.mp3",
-          "duration": 180,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36"
+      "Orders": [
+         {
+             "id": 1,
+             "accountId": 1,
+             "vin": "1XTV333LL607678",
+             "model": "International MV",
+             "year": 2020,
+             "condition": Used,
+             "price": 66,700.00,
+             "tax": 9.75,
+             "license": 1600.00,
+             "bodies": 22,000.50,
+             "extras": 3,500.00,
+             "notes": "1 used International.  Added dump body.  Installed visor and cb radio."
         }
       ]
     }
     ```
 
-### Create a Track
+### Create a Order
 
-Creates and returns a new track for an album.
+Creates and returns a new order for an account.
 
 - Require Authentication: true
 - Require proper authorization: album must belong to the current user
@@ -685,16 +687,23 @@ Creates and returns a new track for an album.
 - Request
 
   - Method: POST
-  - URL: /api/albums/:albumId
+  - URL: /api/accounts/:accountId
   - Headers:
     - Content-Type: application/json
   - Body:
 
     ```json
     {
-      "name": "Fragments of time",
-      "file": "musicfiles/tracks/track1.mp3",
-      "duration": 203      
+             "vin": "1XTV333LL607678",
+             "model": "International MV",
+             "year": 2020,
+             "condition": Used,
+             "price": 66,700.00,
+             "tax": 9.75,
+             "license": 1600.00,
+             "bodies": 22,000.50,
+             "extras": 3,500.00,
+             "notes": "1 used International.  Added dump body.  Installed visor and cb radio."     
     }
     ```
 
@@ -707,14 +716,20 @@ Creates and returns a new track for an album.
 
     ```json
     {
-      "id": 1,
-      "userId": 1,
-      "albumId": 1,
-      "name": "Fragments of Time",
-      "file": "musicfiles/tracks/track1.mp3",
-      "duration": 203,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+             "id": 1,
+             "accountId": 1,
+             "vin": "1XTV333LL607678",
+             "model": "International MV",
+             "year": 2020,
+             "condition": Used,
+             "price": 66,700.00,
+             "tax": 9.75,
+             "license": 1600.00,
+             "bodies": 22,000.50,
+             "extras": 3,500.00,
+             "notes": "1 used International.  Added dump body.  Installed visor and cb radio."
+             "createdAt": "2021-11-19 20:39:36",
+             "updatedAt": "2021-11-19 20:39:36"
     }
     ```
 
@@ -729,24 +744,28 @@ Creates and returns a new track for an album.
     {
       "message": "Bad Request", // (or "Validation error")
       "errors": {
-        "name": "Track Name Required",
-        "file": "Music File Required",
-        "duration": "Track Duration Required,
+             "vin": "VIN Required",
+             "model": "Model Required",
+             "year": "Year Required",
+             "condition": "Condition Required",
+             "price": "Price Required",
+             "tax": "Tax Required",
+             "license": "License Amount Required,
       }
     }
     ```
 
 
-### Delete a Track
+### Delete a Order
 
-Deletes an existing track.
+Deletes an existing order.
 
 - Require Authentication: true
-- Require proper authorization: track must belong to the current user
+- Require proper authorization: order must belong to the current user
 - Request
 
   - Method: DELETE
-  - URL: /api/tracks/:trackId
+  - URL: /api/orders/:orderID
   - Body: none
 
 - Successful Response
@@ -762,7 +781,7 @@ Deletes an existing track.
     }
     ```
 
-- Error response: Couldn't find a track with the specified id
+- Error response: Couldn't find a order with the specified id
 
   - Status Code: 404
   - Headers:
@@ -771,21 +790,21 @@ Deletes an existing track.
 
     ```json
     {
-      "message": "track couldn't be found"
+      "message": "order couldn't be found"
     }
     ```
 
-## REVIEWS
+## ACTIONS
 
-### Get all Reviews of the Current User
+### Get all Actions of the Account Id
 
-Returns all the reviews written by the current user.
+Returns all the actions written for the selected Account.
 
 - Require Authentication: true
 - Request
 
   - Method: GET
-  - URL: /api/reviews/current
+  - URL: /api/accounts/:accountId/actions
   - Body: none
 
 - Successful Response
@@ -797,76 +816,39 @@ Returns all the reviews written by the current user.
 
     ```json
     {
-      "Reviews": [
+      "Actions": [
         {
           "id": 1,
-          "userId": 1,
-          "albumId": 1,
-          "review": "This was an awesome album!",
-          "stars": 5,
+          "accountId": 1,
+          "report": "Called to discuss fleet needs",
+          "reportDay": 8/20/2024,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36",
           "User": {
             "id": 1,
-            "firstName": "John",
-            "lastName": "Smith"
+            "username": "Johnny",
+            "email": "johnny@io.com"
           },
-          "album": {
-            "title": "The Dark Side of the Moon",
-            "productTypeId": 1,
-            "coverImageUrl": "www.image.com",
-            "description": "The Dark Side of the Moon is the eighth studio album by the English rock band Pink Floyd",
-            "producer": "Capitol Records",
-            "tags": ["Stoner Rock", "Classic Rock"],
-            "price": 9.99,
-            "stock": 123,
-            "type": "CD"
+          "Account": {
+            "companyName": "ABC Construction",
+          "equipmentType": ["Dumps", "Flatbeds"],
+          "businessType": "Construction",
+          "fleetSize": 3,
+          "LookingFor": "Dumps",
+          "phone": "555-555-5555",
+          "address": "123 Some St",
+          "city": "Big City",
+          "state": CA,
+          "zipcode": 94555,
+          "notes": "Owner loves to go fishing".
           }
         }
       ]
     }
     ```
 
-### Get all Reviews by a album's id
 
-Returns all the reviews that belong to a album specified by id.
-
-- Require Authentication: false
-- Request
-
-  - Method: GET
-  - URL: /api/spots/:spotId/reviews
-  - Body: none
-
-- Successful Response
-
-  - Status Code: 200
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "Reviews": [
-        {
-          "id": 1,
-          "userId": 1,
-          "albumId": 1,
-          "review": "This was an awesome album!",
-          "stars": 5,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-          "User": {
-            "id": 1,
-            "firstName": "John",
-            "lastName": "Smith"
-          }
-        }
-      ]
-    }
-    ```
-
-- Error response: Couldn't find a album with the specified id
+- Error response: Couldn't find a account with the specified id
 
   - Status Code: 404
   - Headers:
@@ -875,27 +857,27 @@ Returns all the reviews that belong to a album specified by id.
 
     ```json
     {
-      "message": "album couldn't be found"
+      "message": "account couldn't be found"
     }
     ```
 
-### Create a Review for a album based on the album's id
+### Create a Action for a account based on the account's id
 
-Create and return a new review for a album specified by id.
+Create and return a new action for a account specified by id.
 
 - Require Authentication: true
 - Request
 
   - Method: POST
-  - URL: /api/albums/:albumId/reviews
+  - URL: /api/accounts/:accountId/actions
   - Headers:
     - Content-Type: application/json
   - Body:
 
     ```json
     {
-      "review": "This was an awesome album!",
-      "stars": 5
+      "report": "Spoke with manager today",
+      "reportDay": 8/20/2024
     }
     ```
 
@@ -909,10 +891,9 @@ Create and return a new review for a album specified by id.
     ```json
     {
       "id": 1,
-      "userId": 1,
-      "albumId": 1,
-      "review": "This was an awesome album!",
-      "stars": 5,
+      "accountId": 1,
+      "report": "Spoke with manager today",
+      "reportDay": 8/20/2024
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36"
     }
@@ -929,13 +910,13 @@ Create and return a new review for a album specified by id.
     {
       "message": "Bad Request",
       "errors": {
-        "review": "Review text is required",
-        "stars": "Stars must be an integer from 1 to 5"
+        "report": "Report text is required",
+        "reportDate": "Enter a valid date"
       }
     }
     ```
 
-- Error response: Couldn't find a album with the specified id
+- Error response: Couldn't find a account with the specified id
 
   - Status Code: 404
   - Headers:
@@ -944,41 +925,28 @@ Create and return a new review for a album specified by id.
 
     ```json
     {
-      "message": "album couldn't be found"
+      "message": "account couldn't be found"
     }
     ```
 
-- Error response: Review from the current user already exists for the album
+### Edit a Action
 
-  - Status Code: 500
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "message": "User already has a review for this album"
-    }
-    ```
-
-### Edit a Review
-
-Update and return an existing review.
+Update and return an existing action.
 
 - Require Authentication: true
-- Require proper authorization: Review must belong to the current user
+- Require proper authorization: Action must belong to the current user
 - Request
 
   - Method: PUT
-  - URL: /api/reviews/:reviewId
+  - URL: /api/actions/:actionId
   - Headers:
     - Content-Type: application/json
   - Body:
 
     ```json
     {
-      "review": "This was an awesome album!",
-      "stars": 5
+      "report": "Spoke with Operations Manager",
+      "reportDate": 9/20/2024
     }
     ```
 
@@ -992,10 +960,9 @@ Update and return an existing review.
     ```json
     {
       "id": 1,
-      "userId": 1,
-      "albumId": 1,
-      "review": "This was an awesome album!",
-      "stars": 5,
+      "accountId": 1,
+      "report": "Spoke with Operations Manager",
+      "reportDate": 9/20/2024
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-20 10:06:40"
     }
@@ -1012,13 +979,13 @@ Update and return an existing review.
     {
       "message": "Bad Request",
       "errors": {
-        "review": "Review text is required",
-        "stars": "Stars must be an integer from 1 to 5"
+       "report": "Report Required",
+      "reportDate": "Date Required"
       }
     }
     ```
 
-- Error response: Couldn't find a Review with the specified id
+- Error response: Couldn't find a Action with the specified id
 
   - Status Code: 404
   - Headers:
@@ -1027,20 +994,20 @@ Update and return an existing review.
 
     ```json
     {
-      "message": "Review couldn't be found"
+      "message": "Action couldn't be found"
     }
     ```
 
-### Delete a Review
+### Delete a Action
 
-Delete an existing review.
+Delete an existing action.
 
 - Require Authentication: true
 - Require proper authorization: Review must belong to the current user
 - Request
 
   - Method: DELETE
-  - URL: /api/reviews/:reviewId
+  - URL: /api/actions/:actionId
   - Body: none
 
 - Successful Response
@@ -1056,7 +1023,7 @@ Delete an existing review.
     }
     ```
 
-- Error response: Couldn't find a Review with the specified id
+- Error response: Couldn't find a Action with the specified id
 
   - Status Code: 404
   - Headers:
@@ -1065,21 +1032,21 @@ Delete an existing review.
 
     ```json
     {
-      "message": "Review couldn't be found"
+      "message": "Action couldn't be found"
     }
     ```
 
-## PURCHASES
+## CONTACTS
 
-### Get all of the Current User's purchases
+### Get all of the Users Contacts
 
-Return all the purchases that the current user has made.
+Return all the contacts that the current user has.
 
 - Require Authentication: true
 - Request
 
   - Method: GET
-  - URL: /api/purchases/current
+  - URL: /api/current/contacts
   - Body: none
 
 - Successful Response
@@ -1091,30 +1058,48 @@ Return all the purchases that the current user has made.
 
     ```json
     {
-      "purchases": [
+      "Contacts": [
         {
-          "album": {
-            "title": "The Dark Side of the Moon",
-            "productTypeId": 1,
-            "coverImageUrl": "www.image.com",
-            "description": "The Dark Side of the Moon is the eighth studio album by the English rock band Pink Floyd",
-            "producer": "Capitol Records",
-            "tags": ["Stoner Rock", "Classic Rock"],
-            "price": 9.99,
-            "stock": 123,
-            "type": "CD"
+          "Account": {
+            "companyName": "ABC Construction",
+            "Contacts": [
+               {
+            "name": "Nick Scrugg",
+             "position": "Manager",
+             "phone": 555-555-5555,
+             "email": "nick@io.com"
+            },
+             {
+             "name": "Mark Wiseman",
+              "position": "CEO",
+              "phone": 555-555-5555,
+              "email": "mark@io.com" 
+             }
+            ]
           },
-          "userId": 2,
-          "albumId": 1,
-          "quantity": 2,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36"
-        }
-      ]
+           {
+          "Account": {
+            "companyName": "On Time Transport",
+            "Contacts": [
+               {
+            "name": "Billy Bob",
+             "position": "Manager",
+             "phone": 555-555-5555,
+             "email": "billy@io.com"
+            },
+             {
+             "name": "Dan Wessen",
+              "position": "CEO",
+              "phone": 555-555-5555,
+              "email": "dan@io.com" 
+             }
+            ]
+          },
+        ]
     }
     ```
 
-### Get all purchases for a album based on the album's id
+### Get all Contacts for a account based on the account's id
 
 Return all the purchases for a album specified by id.
 
@@ -1122,10 +1107,10 @@ Return all the purchases for a album specified by id.
 - Request
 
   - Method: GET
-  - URL: /api/albums/:albumId/purchases
+  - URL: /api/accounts/:accountId/contacts
   - Body: none
 
-- Successful Response: If you ARE NOT the owner of the album.
+- Successful Response: If you ARE the owner of the account.
 
   - Status Code: 200
   - Headers:
@@ -1134,43 +1119,30 @@ Return all the purchases for a album specified by id.
 
     ```json
     {
-      "purchases": [
+      "Contacts": [
         {
-          "albumId": 1,
-          "quantity": 420
-        }
-      ]
-    }
-    ```
-
-- Successful Response: If you ARE the owner of the album.
-
-  - Status Code: 200
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "purchases": [
-        {
-          "User": {
-            "id": 2,
-            "firstName": "John",
-            "lastName": "Smith"
+          "Account": {
+            "companyName": "ABC Construction",
+            "Contacts": [
+               {
+            "name": "Nick Scrugg",
+             "position": "Manager",
+             "phone": 555-555-5555,
+             "email": "nick@io.com"
+            },
+             {
+             "name": "Mark Wiseman",
+              "position": "CEO",
+              "phone": 555-555-5555,
+              "email": "mark@io.com" 
+             }
+            ]
           },
-          "id": 1,
-          "albumId": 1,
-          "userId": 2,
-          "quantity": 2,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36"
-        }
-      ]
+        ]
     }
     ```
 
-- Error response: Couldn't find a album with the specified id
+- Error response: Couldn't find a account with the specified id
 
   - Status Code: 404
   - Headers:
@@ -1179,27 +1151,30 @@ Return all the purchases for a album specified by id.
 
     ```json
     {
-      "message": "album couldn't be found"
+      "message": "account couldn't be found"
     }
     ```
 
-### Create a Purchase from a album based on the album's id
+### Create a Contact from a account based on the account's id
 
-Create and return a new purchase from a album specified by id.
+Create and return a new contact from a account specified by id.
 
 - Require Authentication: true
-- Require proper authorization: album must NOT belong to the current user
+- Require proper authorization: account must belong to the current user
 - Request
 
   - Method: POST
-  - URL: /api/albums/:albumId/purchases
+  - URL: /api/accounts/:accountId/contacts
   - Headers:
     - Content-Type: application/json
   - Body:
 
     ```json
     {
-      "quantity": 2
+      "name": "Billy Bod",
+      "position": "Manager",
+      "phone": 555-555-5555,
+      "email": "billy@io.com"
     }
     ```
 
@@ -1213,9 +1188,11 @@ Create and return a new purchase from a album specified by id.
     ```json
     {
       "id": 1,
-      "albumId": 1,
-      "userId": 2,
-      "quantity": 2,
+      "accountId": 1,
+      "name": "Billy Bod",
+      "position": "Manager",
+      "phone": 555-555-5555,
+      "email": "billy@io.com",
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36"
     }
@@ -1232,12 +1209,15 @@ Create and return a new purchase from a album specified by id.
     {
       "message": "Bad Request",
       "errors": {
-        "quantity": "Must enter quantity"
+        "name": "Name Required",
+      "position": "Position Required",
+      "phone": "Phone Number RequiredZ",
+      "email": "Email Required"
       }
     }
     ```
 
-- Error response: Couldn't find a album with the specified id
+- Error response: Couldn't find a account with the specified id
 
   - Status Code: 404
   - Headers:
@@ -1246,206 +1226,6 @@ Create and return a new purchase from a album specified by id.
 
     ```json
     {
-      "message": "album couldn't be found"
-    }
-    ```
-
-## WISHLIST
-
-### Get all of the Current User's wishlist items
-
-Return all the wishlist that the current user has made.
-
-- Require Authentication: true
-- Request
-
-  - Method: GET
-  - URL: /api/wishlist/current
-  - Body: none
-
-- Successful Response
-
-  - Status Code: 200
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "wishlist": [
-        {
-          "userId": 2,
-          "albumId": 1
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36"
-        },
-        {
-          "userId": 2,
-          "albumId": 2
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36"
-        },
-        {
-          "userId": 2,
-          "albumId": 3,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36"
-        }
-      ]
-    }
-    ```
-
-### Add an Album to Wishlist by Album id
-
-Create and return a new wishlist item specified by album id.
-
-- Require Authentication: true
-- Require proper authorization: album must NOT belong to the current user
-- Request
-  - Method: POST
-  - URL: /api/albums/:albumId/wishlist
-  - Headers:
-    -Content-Type: application/json
-  -Body:
-
-    ```json
-    {
-      "id": 1,
-      "albumId": 1,
-      "userId": 2,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
-    }
-    ```
-- Successful Response
-  - Status Code: 200
-  - Headers:
-    -Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "id": 1,
-      "albumId": 1,
-      "userId": 2,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36",
-      "Album": {
-        "title": "Motion",
-        "price": 15,
-      },
-      "Artist": {
-        "username": "Failsafe",
-      },
-    }
-
-
-## SHOPPING CART
-
-### Get all of the Current User's shoppingCart
-
-Return all the shoppingCart items that the current user has made.
-
-- Require Authentication: true
-- Request
-
-  - Method: GET
-  - URL: /api/shoppingCart
-  - Body: none
-
-- Successful Response
-
-  - Status Code: 200
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "ShoppingCart": [
-        {
-          "id": 1,
-          "albumId": 1,
-          "userId": 2,
-          "quantity": 1,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36"
-        },
-        {
-          "id": 2,
-          "albumId": 2,
-          "userId": 2,
-          "quantity": 1,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36"
-        }
-      ]
-    }
-    ```
-
-### Add an Album to ShoppingCart by Album id
-
-Create and return a new item in the shopping cart specified by id.
-
-- Require Authentication: true
-- Require proper authorization: album must NOT belong to the current user
-- Request
-
-  - Method: POST
-  - URL: /api/albums/:albumId/shoppingCart
-  - Headers:
-    - Content-Type: application/json
-
-- Successful Response
-
-  - Status Code: 200
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "id": 1,
-      "albumId": 1,
-      "userId": 2,
-      "quantity": 2,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36",
-      "Album": {
-        "title": "Motion",
-        "price": 15,
-      },
-      "Artist": {
-        "username": "Failsafe",
-      },
-    }
-    ```
-
-- Error response: Body validation errors
-
-  - Status Code: 400
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "message": "Bad Request",
-      "errors": {
-        "quantity": "Must enter quantity"
-      }
-    }
-    ```
-
-- Error response: Couldn't find a album with the specified id
-
-  - Status Code: 404
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "message": "album couldn't be found"
+      "message": "account couldn't be found"
     }
     ```
