@@ -1,13 +1,16 @@
 # Dealer CRM Application
 ## Database Schema Design
 
-![crm-app](https://dbdiagram.io/d/crm-app-65dbf4105cd0412774c7b0a5)
+![Screenshot 2024-08-21 at 5 57 33 PM](https://github.com/user-attachments/assets/aeecca3c-9ff0-47e2-8ccf-7081ee70a371)
+!(https://dbdiagram.io/d/crm-app-65dbf4105cd0412774c7b0a5)
 
 ## API Documentation
 
 ## USER AUTHENTICATION/ AUTHORIZATION
 
 ### All endpoints that require authentication
+
+
 
 All endpoints that require a current user to be logged in.
 
