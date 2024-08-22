@@ -1,7 +1,7 @@
 # Dealer CRM Application
 ## Database Schema Design
 
-!(https://dbdiagram.io/d/crm-app-65dbf4105cd0412774c7b0a5)
+![crm-app](https://dbdiagram.io/d/crm-app-65dbf4105cd0412774c7b0a5)
 
 ## API Documentation
 
